@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>我的主页</title>
+  <style>
+    /* 整个页面的底色和字体 */
+    body {
+      background: #f4f6fb;
+      font-family: "Microsoft YaHei", sans-serif;
+      color: #222;
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    /* 大标题：蓝色、居中 */
+    h1 {
+      color: #185FA5;
+      text-align: center;
+    }
+    /* 小标题：绿色，下面加一条线 */
+    h2 {
+      color: #0F6E56;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 6px;
+    }
+    /* 链接颜色 */
+    a {
+      color: #185FA5;
+    }
+    /* 列表每一项之间的距离 */
+    li {
+      margin: 6px 0;
+    }
+    /* 按钮的样子 */
+    button {
+      background: #185FA5;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      margin: 6px 6px 6px 0;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    /* 鼠标放上去变深一点 */
+    button:hover {
+      background: #0C447C;
+    }
+  </style>
+</head>
+<body>
+  <h1>你好，我是黄</h1>
+  <p>没错，这是我的第一个网页，用 HTML 写的。</p>
+
+  <h2>我会的东西（实则不然）</h2>
+  <ul id="skills">
+    <li>Python 基础</li>
+    <li>正在学全栈开发</li>
+    <li>健身</li>
+    <li>帮小商家做 Excel 数据自动化</li>
+     <li>游戏糕手</li>
+  </ul>
+
+  <h2>联系我</h2>
+  <p>我的 GitHub：<a href="https://github.com/">看这里</a></p>
+
+  <h2>和我互动</h2>
+  <button id="hiBtn">点我打招呼</button>
+  <button id="timeBtn">显示现在时间</button>
+  <p id="msg"></p>
+
+  <h2>练手小功能</h2>
+  <button id="toggleBtn">隐藏技能列表</button>
+  <button id="likeBtn">点赞 <span id="likeCount">0</span></button>
+
+  <script>
+    // 第一个按钮：点一下说句话
+    document.getElementById("hiBtn").onclick = function() {
+      document.getElementById("msg").textContent = "你好呀，我是黄，欢迎来我的主页！";
+    };
+    // 第二个按钮：点一下显示当前时间
+    document.getElementById("timeBtn").onclick = function() {
+      document.getElementById("msg").textContent = "现在时间是：" + new Date().toLocaleString();
+    };
+    // 显示/隐藏技能列表
+    var showList = true;
+    document.getElementById("toggleBtn").onclick = function() {
+      showList = !showList;
+      document.getElementById("skills").style.display = showList ? "block" : "none";
+      this.textContent = showList ? "隐藏技能列表" : "显示技能列表";
+    };
+    // 点赞计数
+    var count = 0;
+    document.getElementById("likeBtn").onclick = function() {
+      count = count + 1;
+      document.getElementById("likeCount").textContent = count;
+    };
+  </script>
+</body>
+</html>
